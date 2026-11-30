@@ -10,7 +10,7 @@
   <link rel="icon" href="https://lisandroter.github.io/estudio-ternavacio/icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="https://lisandroter.github.io/estudio-ternavacio/icon-512.png">
   <meta property="og:site_name" content="Estudio Jurídico Ternavacio y Asociados">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Estudio Jurídico Ternavacio y Asociados","alternateName":"Estudio Ternavacio","url":"https://lisandroter.github.io/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Estudio Jurídico Ternavacio y Asociados","alternateName":"Estudio Ternavacio","url":"https://lisandroter.github.io/estudio-ternavacio/"}</script>
   <style>
     :root {
       --navy:#162A35; --navy-2:#122530; --ink:#26333A; --gold:#B59A67;
@@ -202,6 +202,24 @@
       .floating-wa{right:17px;bottom:17px;width:51px;height:51px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+    /* Asistente de consultas: interfaz compacta, accesible y sin servicios externos */
+    .chat-launch{position:fixed;right:24px;bottom:94px;z-index:91;border:1px solid #D4BC8C;border-radius:50px;padding:13px 18px;background:var(--navy);color:#fff;box-shadow:0 9px 30px #07131b40;cursor:pointer;font-size:.85rem;font-weight:700}
+    .chat-launch:hover{background:#294653}.chat-launch:focus-visible{outline:3px solid #D4BC8C}
+    .chat-panel{position:fixed;right:24px;bottom:156px;width:min(390px,calc(100vw - 28px));height:min(550px,calc(100dvh - 175px));z-index:92;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 15px 50px #07131b55;display:flex;flex-direction:column;border-radius:12px;overflow:hidden}
+    .chat-panel[hidden]{display:none}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);padding:17px;color:#fff}
+    .chat-head strong{font-size:.94rem}.chat-head small{display:block;font-size:.73rem;color:#d6dcdc;font-weight:400}
+    .chat-close{border:1px solid #ffffff66;color:white;background:transparent;border-radius:6px;cursor:pointer;width:34px;height:34px;font-size:1.4rem;line-height:1}
+    .chat-log{padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:11px;background:#faf8f4}
+    .chat-bubble{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #e4e0d8;padding:11px 13px;max-width:94%;border-radius:10px;font-size:.87rem;line-height:1.55;align-self:flex-start;background:white}
+    .chat-bubble.visitor{align-self:flex-end;background:#e7ecee;border-color:#d4dfe1}
+    .chat-options{display:flex;gap:7px;flex-wrap:wrap}.chat-options button{border:1px solid #b59a67;background:white;color:#162a35;border-radius:30px;padding:8px 11px;cursor:pointer;font-size:.78rem}
+    .chat-options button:hover{background:#f0ebe1}.chat-foot{border-top:1px solid #e2dfd6;padding:10px 14px 13px;background:white}
+    .chat-foot p{font-size:.68rem;line-height:1.4;color:#58666a;margin:0 0 9px}
+    .chat-input-row{display:flex;gap:7px}.chat-input-row input{min-width:0;flex:1;border:1px solid #c8cacc;padding:10px;border-radius:5px;font-size:.84rem}
+    .chat-input-row button{border:0;background:var(--gold);color:#142834;padding:10px 12px;border-radius:5px;font-weight:700;cursor:pointer}
+    .chat-wa{display:block;margin-top:8px;text-align:center;background:var(--navy);color:#fff;border-radius:5px;padding:10px;font-weight:700;font-size:.81rem}
+    @media(max-width:530px){.chat-launch{right:17px;bottom:80px}.chat-panel{right:14px;bottom:139px;height:min(530px,calc(100dvh - 154px))}}
   </style>
   <script type="application/ld+json">
   {
@@ -332,7 +350,47 @@
     <div><h4>Navegación</h4><div class="footer-menu"><a href="#estudio">Nuestro estudio</a><a href="#areas">Áreas jurídicas</a><a href="#laboral">Derecho Laboral</a><a href="#inmobiliaria">Actividad inmobiliaria</a><a href="#contacto">Contacto</a></div></div>
     <div><h4>Datos profesionales</h4><div class="footer-menu"><span>Dr. Lisandro Omar Ternavacio</span><span>Matrícula 5-610 · T. 1 · F. 153</span><span>Colegio de Abogados de la Quinta Circunscripción Judicial, Rafaela, Santa Fe</span><a href="mailto:lisandroter@gmail.com">lisandroter@gmail.com</a></div></div>
   </div><div class="footer-bottom"><p>© <span id="year">2026</span> Estudio Jurídico Ternavacio y Asociados. Sitio institucional.</p><p>Ceres · Santa Fe capital · Provincia de Santa Fe</p></div></div></footer>
+
+  <button class="chat-launch" type="button" id="chat-launch" aria-controls="chat-panel" aria-expanded="false">¿Necesitás ayuda? · Chat</button>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Asistente de consultas del estudio" aria-modal="false" hidden>
+    <div class="chat-head"><div><strong>Asistente del Estudio Ternavacio</strong><small>Orientación inicial · Respuestas automáticas</small></div><button class="chat-close" type="button" id="chat-close" aria-label="Cerrar chat">×</button></div>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="chat-foot"><p>No ingreses DNI, información médica, datos de expedientes ni documentos confidenciales. Este asistente no reemplaza el asesoramiento de un abogado ni almacena la conversación en un servidor.</p>
+      <form class="chat-input-row" id="chat-form"><input id="chat-input" type="text" maxlength="250" autocomplete="off" aria-label="Escribir consulta general" placeholder="Escribí una pregunta general…" required><button type="submit">Enviar</button></form>
+      <a class="chat-wa" id="chat-whatsapp" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta." target="_blank" rel="noopener noreferrer">Continuar por WhatsApp ↗</a>
+    </div>
+  </section>
   <a class="floating-wa" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20realizar%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.5 11.5 0 0 0 2.9 18.2L1 23l4.95-1.75A11.5 11.5 0 1 0 20.5 3.5ZM12 21a9.4 9.4 0 0 1-4.8-1.31l-.35-.2-2.94 1.04 1.07-2.85-.23-.37A9.5 9.5 0 1 1 12 21Zm5.22-6.94c-.28-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.28-.73.93-.89 1.12-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.26-1.39-.84-.75-1.41-1.68-1.57-1.96-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.55-.88-2.12-.23-.55-.46-.48-.64-.48h-.55c-.19 0-.49.07-.75.35s-.98.96-.98 2.35 1 2.73 1.14 2.92c.14.19 1.97 3.01 4.77 4.22.67.29 1.2.46 1.61.59.68.22 1.3.19 1.79.12.55-.08 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.37-.07-.12-.26-.19-.54-.33Z"/></svg></a>
+
+  <script>
+  (() => {
+    const launch=document.getElementById('chat-launch'), panel=document.getElementById('chat-panel');
+    const close=document.getElementById('chat-close'), log=document.getElementById('chat-log');
+    const form=document.getElementById('chat-form'), input=document.getElementById('chat-input'), wa=document.getElementById('chat-whatsapp');
+    const phone='5493491697518';
+    const normalize=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+    const options=[['Consulta laboral','laboral'],['Sucesiones','sucesion'],['Empresas','empresa'],['Inmobiliaria','inmobiliaria'],['Turnos y contacto','turno']];
+    let topic='general',started=false;
+    function bubble(message,visitor=false){const el=document.createElement('div');el.className='chat-bubble'+(visitor?' visitor':'');el.textContent=message;log.appendChild(el);log.scrollTop=log.scrollHeight;}
+    function choices(){const row=document.createElement('div');row.className='chat-options';options.forEach(([label,term])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>respond(label,term));row.appendChild(b);});log.appendChild(row);log.scrollTop=log.scrollHeight;}
+    function setWa(){const msg=topic==='inmobiliaria'?'Buen día. Quisiera realizar una consulta inmobiliaria.':topic==='laboral'?'Buen día. Quisiera coordinar una consulta sobre Derecho Laboral.':topic==='sucesion'?'Buen día. Quisiera coordinar una consulta sucesoria.':topic==='empresa'?'Buen día. Quisiera coordinar una consulta empresarial.':'Buen día. Quisiera coordinar una consulta con el Estudio Ternavacio.';wa.href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);}
+    function respond(message,forced){bubble(message,true);const q=normalize(message);let answer;
+      if(forced==='laboral'||/despid|laboral|trabaj|emplead|sueldo|art\\b|accidente/.test(q)){topic='laboral';answer='El estudio atiende consultas de Derecho Laboral, tanto de trabajadores como de empleadores. La evaluación de derechos, plazos o reclamos requiere revisar las circunstancias y la documentación con un profesional. Podés coordinar una entrevista por WhatsApp.';}
+      else if(forced==='sucesion'||/suces|herenc|hereder|testament/.test(q)){topic='sucesion';answer='El estudio interviene en sucesiones y asuntos patrimoniales hereditarios. Para orientar el trámite concreto es necesario examinar los antecedentes. Podés solicitar una entrevista por WhatsApp.';}
+      else if(forced==='empresa'||/empres|societ|sociedad|comercial/.test(q)){topic='empresa';answer='El estudio brinda asesoramiento en asuntos societarios y jurídicos empresariales. Podés comunicarte para coordinar una consulta según el asunto.';}
+      else if(forced==='inmobiliaria'||/inmobil|alquil|propiedad|departamento|vivienda/.test(q)){topic='inmobiliaria';answer='Las consultas inmobiliarias se reciben por un canal diferenciado dentro del mismo WhatsApp. La disponibilidad, condiciones y visitas deben ser confirmadas por el responsable del área.';}
+      else if(forced==='turno'||/turno|horario|consulta|contact|direccion|precio|costo|honorario/.test(q)){topic='general';answer='Podés solicitar una entrevista por WhatsApp al 3491 697518 o escribir a lisandroter@gmail.com. La disponibilidad, modalidad y honorarios de la consulta se confirman con el estudio antes de agendar.';}
+      else if(/urgente|plazo|vence|vencim|audiencia|intimacion|telegrama|notificacion/.test(q)){answer='Si recibiste una notificación o tenés un plazo que podría vencer, contactá directamente al estudio por WhatsApp e indicá que es urgente. Este chat no verifica plazos ni recibe documentación judicial.';}
+      else {answer='Puedo orientarte sobre consultas laborales, sucesorias, empresariales, inmobiliarias y coordinación de entrevistas. Para analizar una situación particular, comunicate con el estudio por WhatsApp.';}
+      bubble(answer);setWa();choices();
+    }
+    function open(){panel.hidden=false;launch.setAttribute('aria-expanded','true');if(!started){bubble('Bienvenido al Estudio Jurídico Ternavacio y Asociados. Soy un asistente automático de orientación inicial. ¿Sobre qué tema querés consultar?');choices();started=true;}input.focus();}
+    function shut(){panel.hidden=true;launch.setAttribute('aria-expanded','false');launch.focus();}
+    launch.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut();});
+    form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';respond(q);});
+  })();
+  </script>
   <script>
     (() => {
       document.getElementById('year').textContent = new Date().getFullYear();
