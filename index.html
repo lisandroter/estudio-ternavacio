@@ -242,8 +242,8 @@
 .hero::before{background:radial-gradient(ellipse at 77% 42%,#335360 0,transparent 52%),linear-gradient(122deg,#0d1d27,#162d38)}
 .hero h1{font-size:clamp(2.6rem,4.5vw,5.2rem);letter-spacing:-.05em}
 .hero-inner{gap:clamp(18px,3vw,45px)}
-.hero-visual{height:auto;min-width:0;display:grid;justify-items:center;align-content:center;margin:0;gap:4px}
-.scale-stage{position:relative;width:100%;aspect-ratio:1.12;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#b0a17a13,transparent 67%)}
+.hero-visual{height:auto;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;margin:0;gap:4px}
+.scale-stage{position:relative;justify-self:stretch;width:100%;aspect-ratio:1.12;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#b0a17a13,transparent 67%)}
 .scale-stage::before{content:'';position:absolute;inset:10% 6%;border:1px solid #a8bac329;background:linear-gradient(90deg,transparent 49.8%,#b59a6725 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#b59a6725 50%,transparent 50.2%);pointer-events:none}
 .scale-stage::after{content:'';position:absolute;z-index:-1;inset:79% 10% 3%;background:radial-gradient(ellipse,#060d13cc,transparent 67%);transform:rotate(-5deg)}
 .scale-fallback{font:clamp(6rem,20vw,13rem)/1 Georgia,serif;color:#d4bc8c}
