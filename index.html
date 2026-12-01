@@ -247,12 +247,7 @@
 .scale-stage::before{content:'';position:absolute;inset:10% 6%;border:1px solid #a8bac329;background:linear-gradient(90deg,transparent 49.8%,#b59a6725 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#b59a6725 50%,transparent 50.2%);pointer-events:none}
 .scale-stage::after{content:'';position:absolute;z-index:-1;inset:79% 10% 3%;background:radial-gradient(ellipse,#060d13cc,transparent 67%);transform:rotate(-5deg)}
 .scale-fallback{font:clamp(6rem,20vw,13rem)/1 Georgia,serif;color:#d4bc8c}
-.scale-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.scale-canvas:active{cursor:grabbing}
-.scale-tools{display:flex;justify-content:center}
-.scale-tools[hidden],.scale-fallback[hidden]{display:none}
-.scale-turn{background:#10232e;border:1px solid #b59a678c;color:#ecd7aa;padding:8px 15px;min-height:44px;cursor:pointer}
-.scale-turn:hover{background:#233d49}
+.scale-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .area-card{min-height:290px;box-shadow:0 10px 22px #152b3711}
 .area-card h3{margin-top:25px}
 .area-card:hover,.area-card:focus-within{box-shadow:0 17px 36px #152b3728}
@@ -262,6 +257,22 @@ html.hero-in-view .chat-launch{bottom:24px}
 @media(max-width:900px){.hero-visual{width:min(100%,500px);justify-self:center}.hero-inner{gap:26px}}
 @media(max-width:530px){.hero h1{font-size:clamp(2.22rem,9.8vw,3.2rem)}.hero-inner{padding-top:40px}.hero-visual{max-width:390px}.hero-in-view .chat-launch{position:absolute;top:100%;bottom:auto;visibility:hidden}.hero-in-view .chat-launch[aria-expanded="true"]{position:fixed;top:auto;bottom:80px;visibility:visible}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.area-card,.btn{transition:none}.area-card:hover,.btn:hover{transform:none}}
+</style>
+<style>
+.hero{background:#10252f}
+.hero::before{background:radial-gradient(ellipse at 76% 47%,#527b8a 0,#284e5d 27%,transparent 61%),linear-gradient(122deg,#101f2a 8%,#1b4351 100%)}
+.hero h1 em{color:#f3d494}
+.hero-desc{color:#e2ebee}
+.hero-actions .gold{background:linear-gradient(115deg,#e8c67f,#ffe0a5 48%,#be904e);color:#152630;border-color:#f0ce90;box-shadow:0 8px 30px #030e153f}
+.hero-actions .gold:hover{background:#ffe0a5}
+.scale-stage{background:radial-gradient(ellipse at 53% 46%,#d2eff526,transparent 69%);--wheel-turn:0rad}
+.scale-stage::before{inset:9% 5%;border-color:#bedee648;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 59px,#d3edf31a 60px 61px,transparent 62px 84px)}
+.clockwork{position:absolute;inset:0;width:100%;height:100%;opacity:.58;pointer-events:none}
+.clock-wheel{transform:rotate(var(--wheel-turn))}
+.wheel-two{transform:rotate(calc(var(--wheel-turn) * -1.3333 + .15rad))}
+.wheel-three{transform:rotate(calc(var(--wheel-turn) * -.8))}
+.scale-canvas{filter:drop-shadow(0 12px 9px #070e1870)}
+.area-card.primary{background:linear-gradient(145deg,#244a59,#142d3a 68%);border-color:#365967}
 </style>
 </head>
 <body>
@@ -294,10 +305,11 @@ html.hero-in-view .chat-launch{bottom:24px}
         </div>
         <div class="hero-visual">
           <div class="scale-stage">
+            <svg class="clockwork" viewBox="0 0 520 460" aria-hidden="true"><defs><linearGradient id="gear-metal" x2="100%" y2="100%"><stop stop-color="#e9f6fa"/><stop offset=".31" stop-color="#768b96"/><stop offset=".52" stop-color="#cce1e6"/><stop offset=".8" stop-color="#385965"/><stop offset="1" stop-color="#91a6ad"/></linearGradient></defs><g transform="translate(122 131)"><g class="clock-wheel wheel-one"><polygon points="60.72,0.00 68.88,4.12 68.48,8.43 58.86,14.92 57.75,18.76 64.23,25.20 62.53,29.18 51.37,32.37 49.12,35.69 53.30,43.82 50.45,47.08 38.85,46.66 35.69,49.12 37.15,58.14 33.43,60.36 22.53,56.39 18.76,57.75 17.37,66.78 13.14,67.74 4.00,60.59 0.00,60.72 -4.12,68.88 -8.43,68.48 -14.92,58.86 -18.76,57.75 -25.20,64.23 -29.18,62.53 -32.37,51.37 -35.69,49.12 -43.82,53.30 -47.08,50.45 -46.66,38.85 -49.12,35.69 -58.14,37.15 -60.36,33.43 -56.39,22.53 -57.75,18.76 -66.78,17.37 -67.74,13.14 -60.59,4.00 -60.72,0.00 -68.88,-4.12 -68.48,-8.43 -58.86,-14.92 -57.75,-18.76 -64.23,-25.20 -62.53,-29.18 -51.37,-32.37 -49.12,-35.69 -53.30,-43.82 -50.45,-47.08 -38.85,-46.66 -35.69,-49.12 -37.15,-58.14 -33.43,-60.36 -22.53,-56.39 -18.76,-57.75 -17.37,-66.78 -13.14,-67.74 -4.00,-60.59 -0.00,-60.72 4.12,-68.88 8.43,-68.48 14.92,-58.86 18.76,-57.75 25.20,-64.23 29.18,-62.53 32.37,-51.37 35.69,-49.12 43.82,-53.30 47.08,-50.45 46.66,-38.85 49.12,-35.69 58.14,-37.15 60.36,-33.43 56.39,-22.53 57.75,-18.76 66.78,-17.37 67.74,-13.14 60.59,-4.00" fill="url(#gear-metal)" stroke="#d3e8ef" stroke-opacity=".56"/><circle r="52.44" fill="#18343f" stroke="#b6cdd6" stroke-opacity=".47"/><path d="M-49.68 0H49.68M0 -49.68V49.68M-34.5 -34.5L34.5 34.5M-34.5 34.5L34.5 -34.5" stroke="url(#gear-metal)" stroke-width="8.97"/><circle r="15.870000000000001" fill="url(#gear-metal)" stroke="#cfdae0"/><circle r="7.59" fill="#102731"/></g></g><g transform="translate(223 79)"><g class="clock-wheel wheel-two"><polygon points="44.88,0.00 50.84,4.05 50.32,8.29 42.45,14.58 41.00,18.25 44.79,24.38 42.60,28.04 32.84,30.59 30.03,33.35 31.00,40.49 27.51,42.95 17.56,41.30 13.87,42.68 11.85,49.60 7.66,50.42 -0.75,44.87 -4.69,44.63 -9.35,50.14 -13.51,49.18 -18.94,40.69 -22.44,38.87 -28.93,42.00 -32.34,39.43 -33.85,29.47 -36.31,26.38 -43.51,26.60 -45.59,22.87 -42.91,13.15 -43.90,9.33 -50.57,6.60 -50.95,2.35 -44.55,-5.44 -43.90,-9.33 -48.88,-14.54 -47.50,-18.58 -38.49,-23.09 -36.31,-26.38 -38.75,-33.16 -35.84,-36.29 -25.77,-36.75 -22.44,-38.87 -21.91,-46.05 -17.98,-47.73 -8.59,-44.05 -4.69,-44.63 -1.28,-50.98 2.99,-50.91 10.07,-43.74 13.87,-42.68 19.57,-47.10 23.44,-45.29 26.98,-35.86 30.03,-33.35 37.03,-35.07 39.84,-31.85 39.24,-21.79 41.00,-18.25 48.09,-16.97 49.34,-12.89 44.71,-3.94" fill="url(#gear-metal)" stroke="#d3e8ef" stroke-opacity=".56"/><circle r="38.76" fill="#18343f" stroke="#b6cdd6" stroke-opacity=".47"/><path d="M-36.72 0H36.72M0 -36.72V36.72M-25.5 -25.5L25.5 25.5M-25.5 25.5L25.5 -25.5" stroke="url(#gear-metal)" stroke-width="6.63"/><circle r="11.73" fill="url(#gear-metal)" stroke="#cfdae0"/><circle r="5.61" fill="#102731"/></g></g><g transform="translate(391 297)"><g class="clock-wheel wheel-three"><polygon points="75.68,0.00 85.90,4.11 85.59,8.42 74.19,14.93 73.30,18.82 82.18,25.34 80.81,29.44 68.15,32.91 66.32,36.46 73.30,44.98 70.95,48.61 57.82,48.82 55.17,51.81 59.81,61.80 56.63,64.72 43.87,61.67 40.55,63.90 42.56,74.73 38.75,76.77 27.15,70.64 23.39,71.98 22.64,82.97 18.44,84.00 8.73,75.17 4.75,75.53 1.30,85.99 -3.03,85.95 -10.24,74.98 -14.18,74.34 -20.13,83.61 -24.30,82.49 -28.57,70.08 -32.22,68.48 -40.29,75.98 -44.06,73.86 -45.10,60.78 -48.24,58.31 -57.92,63.57 -61.04,60.58 -58.79,47.65 -61.23,44.48 -71.91,47.17 -74.19,43.50 -68.80,31.53 -70.37,27.86 -81.38,27.81 -82.68,23.68 -74.48,13.43 -75.08,9.49 -85.74,6.69 -85.97,2.38 -75.48,-5.51 -75.08,-9.49 -84.71,-14.84 -83.86,-19.08 -71.74,-24.11 -70.37,-27.86 -78.36,-35.44 -76.48,-39.33 -63.49,-41.19 -61.23,-44.48 -67.08,-53.81 -64.29,-57.12 -51.25,-55.69 -48.24,-58.31 -51.59,-68.81 -48.07,-71.31 -35.79,-66.68 -32.22,-68.48 -32.86,-79.47 -28.83,-81.02 -18.08,-73.49 -14.18,-74.34 -12.06,-85.15 -7.77,-85.65 0.76,-75.68 4.75,-75.53 9.49,-85.47 13.77,-84.89 19.56,-73.11 23.39,-71.98 30.45,-80.43 34.45,-78.80 37.12,-65.95 40.55,-63.90 49.49,-70.33 52.97,-67.75 52.36,-54.64 55.17,-51.81 65.43,-55.81 68.15,-52.45 64.30,-39.91 66.32,-36.46 77.25,-37.79 79.06,-33.86 72.21,-22.66 73.30,-18.82 84.22,-17.39 84.99,-13.13 75.57,-3.99" fill="url(#gear-metal)" stroke="#d3e8ef" stroke-opacity=".56"/><circle r="65.36" fill="#18343f" stroke="#b6cdd6" stroke-opacity=".47"/><path d="M-61.919999999999995 0H61.919999999999995M0 -61.919999999999995V61.919999999999995M-43 -43L43 43M-43 43L43 -43" stroke="url(#gear-metal)" stroke-width="11.18"/><circle r="19.78" fill="url(#gear-metal)" stroke="#cfdae0"/><circle r="9.46" fill="#102731"/></g></g></svg>
             <span class="scale-fallback" role="img" aria-label="Balanza de la Justicia">⚖</span>
             <canvas class="scale-canvas" aria-hidden="true" hidden></canvas>
           </div>
-          <div class="scale-tools" hidden><button type="button" class="scale-turn">Girar la balanza ↻</button></div>
+
         </div>
       </div>
       <div class="hero-bottom"><div class="container hero-bottom-inner"><div><a href="#laboral">Derecho Laboral</a></div><div><a href="#sucesorio">Derecho Sucesorio</a></div><div><a href="#societario">Societario y Empresas</a></div></div></div>
@@ -457,13 +469,13 @@ html.hero-in-view .chat-launch{bottom:24px}
   const context = canvas.getContext('2d');
   if (!context) return;
   const fallback = document.querySelector('.scale-fallback');
-  const button = document.querySelector('.scale-turn');
+  const stage = canvas.closest('.scale-stage');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const fullTurn = Math.PI * 2;
   const faces = [];
-  const bronze = [175,127,65];
-  const gold = [213,173,101];
-  const base = [102,82,55];
+  const bronze = [185,149,93];
+  const gold = [230,190,118];
+  const base = [138,147,151];
 
   function surface(rings, color, sides = 30) {
     const circles = rings.map(([x,y,z,r]) => Array.from({length:sides}, (_,i) => {
@@ -541,7 +553,7 @@ html.hero-in-view .chat-launch{bottom:24px}
       const points = face.points.map(turn);
       const normal = turn(face.normal);
       const light = Math.abs(normal[0]*-.53+normal[1]*.76+normal[2]*.38);
-      const gloss = .36 + .61*light + .32*light**8;
+      const gloss = .34 + .70*light + .55*light**12;
       return {points, depth:points.reduce((sum,p)=>sum+p[2],0)/points.length,
         paint:'rgb('+face.color.map(channel=>Math.min(255,Math.round(channel*gloss))).join(',')+')'};
     }).sort((a,b)=>a.depth-b.depth);
@@ -572,56 +584,29 @@ html.hero-in-view .chat-launch{bottom:24px}
     draw();
   }
 
-  function rotate() {
-    cancelAnimationFrame(frame);
-    if (motion.matches) {
-      angle += Math.PI/4;
-      draw();
-      return;
-    }
-    const start = performance.now(), from = angle;
-    function animate(now) {
-      const portion = Math.min(1,(now-start)/5200);
-      angle = from + fullTurn*(portion - Math.sin(fullTurn*portion)/fullTurn);
-      draw();
-      if (portion<1) frame = requestAnimationFrame(animate);
-    }
-    frame = requestAnimationFrame(animate);
+  function updateScroll() {
+    frame = 0;
+    const bounds = hero.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+    const progress = motion.matches ? 0 : Math.max(0, Math.min(1, -bounds.top / bounds.height));
+    angle = -.48 + fullTurn * progress;
+    stage.style.setProperty('--wheel-turn', (progress * fullTurn * .85) + 'rad');
+    draw();
   }
 
-  let pointer = null, previousX = 0;
-  canvas.addEventListener('pointerdown',event=>{
-    if (pointer!==null || event.button!==0) return;
-    cancelAnimationFrame(frame);
-    pointer = event.pointerId;
-    previousX = event.clientX;
-    canvas.setPointerCapture(pointer);
-  });
-  canvas.addEventListener('pointermove',event=>{
-    if (pointer!==event.pointerId) return;
-    angle += (event.clientX-previousX)*.012;
-    previousX = event.clientX;
-    draw();
-  });
-  canvas.addEventListener('lostpointercapture',()=>{pointer=null;});
-  motion.addEventListener('change',()=>cancelAnimationFrame(frame));
-  button.addEventListener('click',rotate);
+  function queueScroll() {
+    if (!frame) frame = requestAnimationFrame(updateScroll);
+  }
 
   canvas.hidden = false;
   resize();
   fallback.hidden = true;
-  button.parentElement.hidden = false;
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize',resize);
 
-  if (!motion.matches && 'IntersectionObserver' in window) {
-    const intro = new IntersectionObserver(([entry])=>{
-      if (!entry.isIntersecting) return;
-      intro.disconnect();
-      if (!motion.matches && pointer===null && angle===-.48) rotate();
-    },{threshold:.45});
-    intro.observe(canvas);
-  }
+  window.addEventListener('scroll',queueScroll,{passive:true});
+  motion.addEventListener('change',queueScroll);
+  updateScroll();
 })();
 </script>
 </body>
