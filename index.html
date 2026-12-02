@@ -243,11 +243,10 @@
 .hero h1{font-size:clamp(2.6rem,4.5vw,5.2rem);letter-spacing:-.05em}
 .hero-inner{gap:clamp(18px,3vw,45px)}
 .hero-visual{height:auto;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;margin:0;gap:4px}
-.scale-stage{position:relative;justify-self:stretch;width:100%;aspect-ratio:1.12;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#b0a17a13,transparent 67%)}
-.scale-stage::before{content:'';position:absolute;inset:10% 6%;border:1px solid #a8bac329;background:linear-gradient(90deg,transparent 49.8%,#b59a6725 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#b59a6725 50%,transparent 50.2%);pointer-events:none}
-.scale-stage::after{content:'';position:absolute;z-index:-1;inset:79% 10% 3%;background:radial-gradient(ellipse,#060d13cc,transparent 67%);transform:rotate(-5deg)}
-.scale-fallback{font:clamp(6rem,20vw,13rem)/1 Georgia,serif;color:#d4bc8c}
-.scale-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scale-assembly{display:block;width:100%;max-width:620px;height:auto;overflow:visible}
+.assembly-replay{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 20px;border:1px solid #b6cdcb70;border-radius:24px;background:#122c36d9;color:#f2dfb0;font:600 .84rem/1.35 var(--sans);letter-spacing:.015em;cursor:pointer}
+.assembly-replay[hidden]{display:none}
+.assembly-replay:hover,.assembly-replay:focus-visible{border-color:#e7c991;background:#254552}
 .area-card{min-height:290px;box-shadow:0 10px 22px #152b3711}
 .area-card h3{margin-top:25px}
 .area-card:hover,.area-card:focus-within{box-shadow:0 17px 36px #152b3728}
@@ -265,13 +264,9 @@ html.hero-in-view .chat-launch{bottom:24px}
 .hero-desc{color:#e2ebee}
 .hero-actions .gold{background:linear-gradient(115deg,#e8c67f,#ffe0a5 48%,#be904e);color:#152630;border-color:#f0ce90;box-shadow:0 8px 30px #030e153f}
 .hero-actions .gold:hover{background:#ffe0a5}
-.scale-stage{background:radial-gradient(ellipse at 53% 46%,#d2eff526,transparent 69%);--wheel-turn:0rad}
-.scale-stage::before{inset:9% 5%;border-color:#bedee648;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 59px,#d3edf31a 60px 61px,transparent 62px 84px)}
-.clockwork{position:absolute;inset:0;width:100%;height:100%;opacity:.58;pointer-events:none}
-.clock-wheel{transform:rotate(var(--wheel-turn))}
-.wheel-two{transform:rotate(calc(var(--wheel-turn) * -1.3333 + .15rad))}
-.wheel-three{transform:rotate(calc(var(--wheel-turn) * -.8))}
-.scale-canvas{filter:drop-shadow(0 12px 9px #070e1870)}
+.hero-visual{width:100%;max-width:620px;justify-self:center;gap:0}
+@media (max-width:940px){.hero-visual{width:min(100%,500px)}}
+@media (max-width:530px){.hero-visual{width:100%;max-width:390px}}
 .area-card.primary{background:linear-gradient(145deg,#244a59,#142d3a 68%);border-color:#365967}
 </style>
 </head>
@@ -304,12 +299,113 @@ html.hero-in-view .chat-launch{bottom:24px}
           </div>
         </div>
         <div class="hero-visual">
-          <div class="scale-stage">
-            <svg class="clockwork" viewBox="0 0 520 460" aria-hidden="true"><defs><linearGradient id="gear-metal" x2="100%" y2="100%"><stop stop-color="#e9f6fa"/><stop offset=".31" stop-color="#768b96"/><stop offset=".52" stop-color="#cce1e6"/><stop offset=".8" stop-color="#385965"/><stop offset="1" stop-color="#91a6ad"/></linearGradient></defs><g transform="translate(122 131)"><g class="clock-wheel wheel-one"><polygon points="60.72,0.00 68.88,4.12 68.48,8.43 58.86,14.92 57.75,18.76 64.23,25.20 62.53,29.18 51.37,32.37 49.12,35.69 53.30,43.82 50.45,47.08 38.85,46.66 35.69,49.12 37.15,58.14 33.43,60.36 22.53,56.39 18.76,57.75 17.37,66.78 13.14,67.74 4.00,60.59 0.00,60.72 -4.12,68.88 -8.43,68.48 -14.92,58.86 -18.76,57.75 -25.20,64.23 -29.18,62.53 -32.37,51.37 -35.69,49.12 -43.82,53.30 -47.08,50.45 -46.66,38.85 -49.12,35.69 -58.14,37.15 -60.36,33.43 -56.39,22.53 -57.75,18.76 -66.78,17.37 -67.74,13.14 -60.59,4.00 -60.72,0.00 -68.88,-4.12 -68.48,-8.43 -58.86,-14.92 -57.75,-18.76 -64.23,-25.20 -62.53,-29.18 -51.37,-32.37 -49.12,-35.69 -53.30,-43.82 -50.45,-47.08 -38.85,-46.66 -35.69,-49.12 -37.15,-58.14 -33.43,-60.36 -22.53,-56.39 -18.76,-57.75 -17.37,-66.78 -13.14,-67.74 -4.00,-60.59 -0.00,-60.72 4.12,-68.88 8.43,-68.48 14.92,-58.86 18.76,-57.75 25.20,-64.23 29.18,-62.53 32.37,-51.37 35.69,-49.12 43.82,-53.30 47.08,-50.45 46.66,-38.85 49.12,-35.69 58.14,-37.15 60.36,-33.43 56.39,-22.53 57.75,-18.76 66.78,-17.37 67.74,-13.14 60.59,-4.00" fill="url(#gear-metal)" stroke="#d3e8ef" stroke-opacity=".56"/><circle r="52.44" fill="#18343f" stroke="#b6cdd6" stroke-opacity=".47"/><path d="M-49.68 0H49.68M0 -49.68V49.68M-34.5 -34.5L34.5 34.5M-34.5 34.5L34.5 -34.5" stroke="url(#gear-metal)" stroke-width="8.97"/><circle r="15.870000000000001" fill="url(#gear-metal)" stroke="#cfdae0"/><circle r="7.59" fill="#102731"/></g></g><g transform="translate(223 79)"><g class="clock-wheel wheel-two"><polygon points="44.88,0.00 50.84,4.05 50.32,8.29 42.45,14.58 41.00,18.25 44.79,24.38 42.60,28.04 32.84,30.59 30.03,33.35 31.00,40.49 27.51,42.95 17.56,41.30 13.87,42.68 11.85,49.60 7.66,50.42 -0.75,44.87 -4.69,44.63 -9.35,50.14 -13.51,49.18 -18.94,40.69 -22.44,38.87 -28.93,42.00 -32.34,39.43 -33.85,29.47 -36.31,26.38 -43.51,26.60 -45.59,22.87 -42.91,13.15 -43.90,9.33 -50.57,6.60 -50.95,2.35 -44.55,-5.44 -43.90,-9.33 -48.88,-14.54 -47.50,-18.58 -38.49,-23.09 -36.31,-26.38 -38.75,-33.16 -35.84,-36.29 -25.77,-36.75 -22.44,-38.87 -21.91,-46.05 -17.98,-47.73 -8.59,-44.05 -4.69,-44.63 -1.28,-50.98 2.99,-50.91 10.07,-43.74 13.87,-42.68 19.57,-47.10 23.44,-45.29 26.98,-35.86 30.03,-33.35 37.03,-35.07 39.84,-31.85 39.24,-21.79 41.00,-18.25 48.09,-16.97 49.34,-12.89 44.71,-3.94" fill="url(#gear-metal)" stroke="#d3e8ef" stroke-opacity=".56"/><circle r="38.76" fill="#18343f" stroke="#b6cdd6" stroke-opacity=".47"/><path d="M-36.72 0H36.72M0 -36.72V36.72M-25.5 -25.5L25.5 25.5M-25.5 25.5L25.5 -25.5" stroke="url(#gear-metal)" stroke-width="6.63"/><circle r="11.73" fill="url(#gear-metal)" stroke="#cfdae0"/><circle r="5.61" fill="#102731"/></g></g><g transform="translate(391 297)"><g class="clock-wheel wheel-three"><polygon points="75.68,0.00 85.90,4.11 85.59,8.42 74.19,14.93 73.30,18.82 82.18,25.34 80.81,29.44 68.15,32.91 66.32,36.46 73.30,44.98 70.95,48.61 57.82,48.82 55.17,51.81 59.81,61.80 56.63,64.72 43.87,61.67 40.55,63.90 42.56,74.73 38.75,76.77 27.15,70.64 23.39,71.98 22.64,82.97 18.44,84.00 8.73,75.17 4.75,75.53 1.30,85.99 -3.03,85.95 -10.24,74.98 -14.18,74.34 -20.13,83.61 -24.30,82.49 -28.57,70.08 -32.22,68.48 -40.29,75.98 -44.06,73.86 -45.10,60.78 -48.24,58.31 -57.92,63.57 -61.04,60.58 -58.79,47.65 -61.23,44.48 -71.91,47.17 -74.19,43.50 -68.80,31.53 -70.37,27.86 -81.38,27.81 -82.68,23.68 -74.48,13.43 -75.08,9.49 -85.74,6.69 -85.97,2.38 -75.48,-5.51 -75.08,-9.49 -84.71,-14.84 -83.86,-19.08 -71.74,-24.11 -70.37,-27.86 -78.36,-35.44 -76.48,-39.33 -63.49,-41.19 -61.23,-44.48 -67.08,-53.81 -64.29,-57.12 -51.25,-55.69 -48.24,-58.31 -51.59,-68.81 -48.07,-71.31 -35.79,-66.68 -32.22,-68.48 -32.86,-79.47 -28.83,-81.02 -18.08,-73.49 -14.18,-74.34 -12.06,-85.15 -7.77,-85.65 0.76,-75.68 4.75,-75.53 9.49,-85.47 13.77,-84.89 19.56,-73.11 23.39,-71.98 30.45,-80.43 34.45,-78.80 37.12,-65.95 40.55,-63.90 49.49,-70.33 52.97,-67.75 52.36,-54.64 55.17,-51.81 65.43,-55.81 68.15,-52.45 64.30,-39.91 66.32,-36.46 77.25,-37.79 79.06,-33.86 72.21,-22.66 73.30,-18.82 84.22,-17.39 84.99,-13.13 75.57,-3.99" fill="url(#gear-metal)" stroke="#d3e8ef" stroke-opacity=".56"/><circle r="65.36" fill="#18343f" stroke="#b6cdd6" stroke-opacity=".47"/><path d="M-61.919999999999995 0H61.919999999999995M0 -61.919999999999995V61.919999999999995M-43 -43L43 43M-43 43L43 -43" stroke="url(#gear-metal)" stroke-width="11.18"/><circle r="19.78" fill="url(#gear-metal)" stroke="#cfdae0"/><circle r="9.46" fill="#102731"/></g></g></svg>
-            <span class="scale-fallback" role="img" aria-label="Balanza de la Justicia">⚖</span>
-            <canvas class="scale-canvas" aria-hidden="true" hidden></canvas>
-          </div>
-
+          <svg class="scale-assembly" id="balanza-mecanica" viewBox="0 0 600 432" role="img" aria-labelledby="balanza-titulo balanza-descripcion" focusable="false">
+            <title id="balanza-titulo">Balanza de la Justicia</title>
+            <desc id="balanza-descripcion">Tres engranajes elevan la columna central y acercan los dos brazos con sus platillos hasta ensamblar la balanza.</desc>
+            <defs>
+              <linearGradient id="maquina-acero" x1="0" y1="0" x2="1" y2=".92"><stop stop-color="#eaf4f3"/><stop offset=".18" stop-color="#b0c3c6"/><stop offset=".39" stop-color="#557079"/><stop offset=".51" stop-color="#e1eee9"/><stop offset=".73" stop-color="#7b9295"/><stop offset="1" stop-color="#3c545b"/></linearGradient>
+              <linearGradient id="maquina-laton" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffedbb"/><stop offset=".25" stop-color="#d7b575"/><stop offset=".46" stop-color="#8c693a"/><stop offset=".55" stop-color="#eedca8"/><stop offset=".82" stop-color="#b39157"/><stop offset="1" stop-color="#705532"/></linearGradient>
+              <linearGradient id="maquina-eje" x2="1" y2=".38"><stop stop-color="#52666b"/><stop offset=".30" stop-color="#d9e6e1"/><stop offset=".60" stop-color="#8e9b99"/><stop offset="1" stop-color="#516269"/></linearGradient>
+              <radialGradient id="maquina-rubi" cx=".38" cy=".3"><stop stop-color="#f3cbb3"/><stop offset=".28" stop-color="#ba5d4d"/><stop offset="1" stop-color="#572b2d"/></radialGradient>
+              <radialGradient id="maquina-sombra"><stop stop-color="#071921" stop-opacity=".83"/><stop offset=".48" stop-color="#0b1f26" stop-opacity=".50"/><stop offset="1" stop-color="#0b1f26" stop-opacity="0"/></radialGradient>
+              <g id="remache-maquina"><circle r="3.4" fill="url(#maquina-laton)" stroke="#21383b" stroke-width=".8"/><path d="M-1.45 .62 1.45 -.62" stroke="#594e3e" stroke-width=".7"/></g>
+              <path id="recorte-central" fill-rule="evenodd" d="M58.646 -5.131L58.766 -3.491L62.702 -2.573L66.272 -1.539L66.272 1.539L62.702 2.573L58.766 3.491L58.646 5.131L58.48 6.766L62.196 8.354L65.533 9.993L64.998 13.023L61.303 13.422L57.267 13.643L56.864 15.237L56.416 16.818L59.801 19.027L62.802 21.221L61.749 24.112L58.041 23.863L54.028 23.38L53.354 24.88L52.639 26.36L55.588 29.123L58.163 31.804L56.624 34.469L53.015 33.58L49.147 32.407L48.223 33.766L47.262 35.1L49.687 38.333L51.756 41.42L49.778 43.778L46.379 42.275L42.773 40.449L41.627 41.627L40.449 42.773L42.275 46.379L43.778 49.778L41.42 51.756L38.333 49.687L35.1 47.262L33.766 48.223L32.407 49.147L33.58 53.015L34.469 56.624L31.804 58.163L29.123 55.588L26.36 52.639L24.88 53.354L23.38 54.028L23.863 58.041L24.112 61.749L21.221 62.802L19.027 59.801L16.818 56.416L15.237 56.864L13.643 57.267L13.422 61.303L13.023 64.998L9.993 65.533L8.354 62.196L6.766 58.48L5.131 58.646L3.491 58.766L2.573 62.702L1.539 66.272L-1.539 66.272L-2.573 62.702L-3.491 58.766L-5.131 58.646L-6.766 58.48L-8.354 62.196L-9.993 65.533L-13.023 64.998L-13.422 61.303L-13.643 57.267L-15.237 56.864L-16.818 56.416L-19.027 59.801L-21.221 62.802L-24.112 61.749L-23.863 58.041L-23.38 54.028L-24.88 53.354L-26.36 52.639L-29.123 55.588L-31.804 58.163L-34.469 56.624L-33.58 53.015L-32.407 49.147L-33.766 48.223L-35.1 47.262L-38.333 49.687L-41.42 51.756L-43.778 49.778L-42.275 46.379L-40.449 42.773L-41.627 41.627L-42.773 40.449L-46.379 42.275L-49.778 43.778L-51.756 41.42L-49.687 38.333L-47.262 35.1L-48.223 33.766L-49.147 32.407L-53.015 33.58L-56.624 34.469L-58.163 31.804L-55.588 29.123L-52.639 26.36L-53.354 24.88L-54.028 23.38L-58.041 23.863L-61.749 24.112L-62.802 21.221L-59.801 19.027L-56.416 16.818L-56.864 15.237L-57.267 13.643L-61.303 13.422L-64.998 13.023L-65.533 9.993L-62.196 8.354L-58.48 6.766L-58.646 5.131L-58.766 3.491L-62.702 2.573L-66.272 1.539L-66.272 -1.539L-62.702 -2.573L-58.766 -3.491L-58.646 -5.131L-58.48 -6.766L-62.196 -8.354L-65.533 -9.993L-64.998 -13.023L-61.303 -13.422L-57.267 -13.643L-56.864 -15.237L-56.416 -16.818L-59.801 -19.027L-62.802 -21.221L-61.749 -24.112L-58.041 -23.863L-54.028 -23.38L-53.354 -24.88L-52.639 -26.36L-55.588 -29.123L-58.163 -31.804L-56.624 -34.469L-53.015 -33.58L-49.147 -32.407L-48.223 -33.766L-47.262 -35.1L-49.687 -38.333L-51.756 -41.42L-49.778 -43.778L-46.379 -42.275L-42.773 -40.449L-41.627 -41.627L-40.449 -42.773L-42.275 -46.379L-43.778 -49.778L-41.42 -51.756L-38.333 -49.687L-35.1 -47.262L-33.766 -48.223L-32.407 -49.147L-33.58 -53.015L-34.469 -56.624L-31.804 -58.163L-29.123 -55.588L-26.36 -52.639L-24.88 -53.354L-23.38 -54.028L-23.863 -58.041L-24.112 -61.749L-21.221 -62.802L-19.027 -59.801L-16.818 -56.416L-15.237 -56.864L-13.643 -57.267L-13.422 -61.303L-13.023 -64.998L-9.993 -65.533L-8.354 -62.196L-6.766 -58.48L-5.131 -58.646L-3.491 -58.766L-2.573 -62.702L-1.539 -66.272L1.539 -66.272L2.573 -62.702L3.491 -58.766L5.131 -58.646L6.766 -58.48L8.354 -62.196L9.993 -65.533L13.023 -64.998L13.422 -61.303L13.643 -57.267L15.237 -56.864L16.818 -56.416L19.027 -59.801L21.221 -62.802L24.112 -61.749L23.863 -58.041L23.38 -54.028L24.88 -53.354L26.36 -52.639L29.123 -55.588L31.804 -58.163L34.469 -56.624L33.58 -53.015L32.407 -49.147L33.766 -48.223L35.1 -47.262L38.333 -49.687L41.42 -51.756L43.778 -49.778L42.275 -46.379L40.449 -42.773L41.627 -41.627L42.773 -40.449L46.379 -42.275L49.778 -43.778L51.756 -41.42L49.687 -38.333L47.262 -35.1L48.223 -33.766L49.147 -32.407L53.015 -33.58L56.624 -34.469L58.163 -31.804L55.588 -29.123L52.639 -26.36L53.354 -24.88L54.028 -23.38L58.041 -23.863L61.749 -24.112L62.802 -21.221L59.801 -19.027L56.416 -16.818L56.864 -15.237L57.267 -13.643L61.303 -13.422L64.998 -13.023L65.533 -9.993L62.196 -8.354L58.48 -6.766ZM50.75 5.334A51.03 51.03 0 0 1 37.06 35.081Q35.348 34.65 34.572 29.453L19.965 13.685Q17.877 11.8 18.837 10.197A21.42 21.42 0 0 0 20.128 7.326Q20.784 5.182 24.095 5.121L45.815 3.204Q49.941 2.617 50.75 5.334ZM27.472 43.004A51.03 51.03 0 0 1 -4.321 50.847Q-5.051 49.241 -1.472 45.393L1.749 24.141Q1.92 21.334 3.772 21.085A21.42 21.42 0 0 0 6.822 20.305Q8.907 19.48 11.019 22.031L26.061 37.817Q29.091 40.677 27.472 43.004ZM-16.493 48.291A51.03 51.03 0 0 1 -42.448 28.324Q-41.647 26.752 -36.407 27.151L-17.784 16.419Q-15.482 14.803 -14.133 16.096A21.42 21.42 0 0 0 -11.621 17.993Q-9.677 19.11 -10.355 22.351L-13.318 43.954Q-13.665 48.106 -16.493 48.291ZM-48.039 17.214A51.03 51.03 0 0 1 -48.61 -15.527Q-46.882 -15.882 -43.927 -11.536L-23.925 -3.667Q-21.226 -2.875 -21.396 -1.014A21.42 21.42 0 0 0 -21.314 2.133Q-20.974 4.349 -23.931 5.84L-42.668 16.992Q-46.131 19.31 -48.039 17.214ZM-43.41 -26.826A51.03 51.03 0 0 1 -18.169 -47.686Q-16.814 -46.556 -18.369 -41.536L-12.05 -20.992Q-10.986 -18.388 -12.547 -17.36A21.42 21.42 0 0 0 -14.956 -15.334Q-16.477 -13.687 -19.486 -15.069L-39.888 -22.765Q-43.86 -24.027 -43.41 -26.826ZM-6.093 -50.665A51.03 51.03 0 0 1 25.954 -43.937Q25.916 -42.173 21.021 -40.259L8.899 -22.509Q7.526 -20.054 5.75 -20.634A21.42 21.42 0 0 0 2.663 -21.254Q0.427 -21.416 -0.368 -24.63L-7.071 -45.379Q-8.561 -49.271 -6.093 -50.665ZM35.813 -36.353A51.03 51.03 0 0 1 50.533 -7.102Q49.13 -6.032 44.582 -8.666L23.147 -7.077Q20.372 -6.619 19.717 -8.369A21.42 21.42 0 0 0 18.277 -11.169Q17.01 -13.018 19.027 -15.645L31.07 -33.822Q33.184 -37.413 35.813 -36.353Z"/>
+              <path id="recorte-izquierda" fill-rule="evenodd" d="M37.546 -4.943L37.72 -3.366L41.676 -2.567L45.263 -1.577L45.263 1.577L41.676 2.567L37.72 3.366L37.546 4.943L37.306 6.511L40.92 8.307L44.128 10.192L43.312 13.238L39.591 13.266L35.563 13.014L34.987 14.492L34.35 15.945L37.376 18.615L39.987 21.266L38.41 23.997L34.809 23.061L30.983 21.775L30.044 23.054L29.053 24.292L31.285 27.654L33.12 30.891L30.891 33.12L27.654 31.285L24.292 29.053L23.054 30.044L21.775 30.983L23.061 34.809L23.997 38.41L21.266 39.987L18.615 37.376L15.945 34.35L14.492 34.987L13.014 35.563L13.266 39.591L13.238 43.312L10.192 44.128L8.307 40.92L6.511 37.306L4.943 37.546L3.366 37.72L2.567 41.676L1.577 45.263L-1.577 45.263L-2.567 41.676L-3.366 37.72L-4.943 37.546L-6.511 37.306L-8.307 40.92L-10.192 44.128L-13.238 43.312L-13.266 39.591L-13.014 35.563L-14.492 34.987L-15.945 34.35L-18.615 37.376L-21.266 39.987L-23.997 38.41L-23.061 34.809L-21.775 30.983L-23.054 30.044L-24.292 29.053L-27.654 31.285L-30.891 33.12L-33.12 30.891L-31.285 27.654L-29.053 24.292L-30.044 23.054L-30.983 21.775L-34.809 23.061L-38.41 23.997L-39.987 21.266L-37.376 18.615L-34.35 15.945L-34.987 14.492L-35.563 13.014L-39.591 13.266L-43.312 13.238L-44.128 10.192L-40.92 8.307L-37.306 6.511L-37.546 4.943L-37.72 3.366L-41.676 2.567L-45.263 1.577L-45.263 -1.577L-41.676 -2.567L-37.72 -3.366L-37.546 -4.943L-37.306 -6.511L-40.92 -8.307L-44.128 -10.192L-43.312 -13.238L-39.591 -13.266L-35.563 -13.014L-34.987 -14.492L-34.35 -15.945L-37.376 -18.615L-39.987 -21.266L-38.41 -23.997L-34.809 -23.061L-30.983 -21.775L-30.044 -23.054L-29.053 -24.292L-31.285 -27.654L-33.12 -30.891L-30.891 -33.12L-27.654 -31.285L-24.292 -29.053L-23.054 -30.044L-21.775 -30.983L-23.061 -34.809L-23.997 -38.41L-21.266 -39.987L-18.615 -37.376L-15.945 -34.35L-14.492 -34.987L-13.014 -35.563L-13.266 -39.591L-13.238 -43.312L-10.192 -44.128L-8.307 -40.92L-6.511 -37.306L-4.943 -37.546L-3.366 -37.72L-2.567 -41.676L-1.577 -45.263L1.577 -45.263L2.567 -41.676L3.366 -37.72L4.943 -37.546L6.511 -37.306L8.307 -40.92L10.192 -44.128L13.238 -43.312L13.266 -39.591L13.014 -35.563L14.492 -34.987L15.945 -34.35L18.615 -37.376L21.266 -39.987L23.997 -38.41L23.061 -34.809L21.775 -30.983L23.054 -30.044L24.292 -29.053L27.654 -31.285L30.891 -33.12L33.12 -30.891L31.285 -27.654L29.053 -24.292L30.044 -23.054L30.983 -21.775L34.809 -23.061L38.41 -23.997L39.987 -21.266L37.376 -18.615L34.35 -15.945L34.987 -14.492L35.563 -13.014L39.591 -13.266L43.312 -13.238L44.128 -10.192L40.92 -8.307L37.306 -6.511ZM33.834 3.556A34.02 34.02 0 0 1 14.913 30.577Q13.946 29.908 14.679 26.482L9.255 13.218Q8.394 11.553 9.369 10.777A14.28 14.28 0 0 0 13.419 4.884Q13.856 3.455 16.063 3.414L30.543 2.136Q33.294 1.745 33.834 3.556ZM7.073 33.277A34.02 34.02 0 0 1 -24.472 23.632Q-24.134 22.506 -20.649 22.144L-9.711 12.887Q-8.394 11.553 -7.355 12.24A14.28 14.28 0 0 0 -0.498 14.271Q0.996 14.245 1.717 16.332L7.407 29.709Q8.629 32.204 7.073 33.277ZM-29.462 17.01A34.02 34.02 0 0 1 -30.038 -15.971Q-28.862 -15.998 -27.441 -12.796L-15.257 -5.253Q-13.581 -4.413 -13.914 -3.212A14.28 14.28 0 0 0 -13.727 3.936Q-13.24 5.349 -15.002 6.679L-25.966 16.225Q-27.961 18.158 -29.462 17.01ZM-25.282 -22.764A34.02 34.02 0 0 1 5.908 -33.503Q6.297 -32.393 3.69 -30.052L0.282 -16.134Q0 -14.28 -1.245 -14.226A14.28 14.28 0 0 0 -7.985 -11.839Q-9.179 -10.939 -10.988 -12.204L-23.455 -19.681Q-25.91 -20.981 -25.282 -22.764ZM13.837 -31.079A34.02 34.02 0 0 1 33.689 -4.735Q32.753 -4.022 29.722 -5.777L15.431 -4.718Q13.581 -4.413 13.145 -5.58A14.28 14.28 0 0 0 8.792 -11.253Q7.567 -12.11 8.211 -14.222L11.47 -28.389Q11.948 -31.125 13.837 -31.079Z"/>
+              <path id="recorte-derecha" fill-rule="evenodd" d="M44.588 -5.024L44.739 -3.42L48.687 -2.57L52.267 -1.56L52.267 1.56L48.687 2.57L44.739 3.42L44.588 5.024L44.379 6.621L48.038 8.329L51.303 10.109L50.609 13.152L46.895 13.339L42.857 13.29L42.352 14.82L41.793 16.33L44.981 18.809L47.768 21.272L46.414 24.084L42.751 23.44L38.825 22.493L37.993 23.872L37.111 25.221L39.667 28.347L41.837 31.368L39.891 33.808L36.463 32.365L32.846 30.569L31.728 31.728L30.569 32.846L32.365 36.463L33.808 39.891L31.368 41.837L28.347 39.667L25.221 37.111L23.872 37.993L22.493 38.825L23.44 42.751L24.084 46.414L21.272 47.768L18.809 44.981L16.33 41.793L14.82 42.352L13.29 42.857L13.339 46.895L13.152 50.609L10.109 51.303L8.329 48.038L6.621 44.379L5.024 44.588L3.42 44.739L2.57 48.687L1.56 52.267L-1.56 52.267L-2.57 48.687L-3.42 44.739L-5.024 44.588L-6.621 44.379L-8.329 48.038L-10.109 51.303L-13.152 50.609L-13.339 46.895L-13.29 42.857L-14.82 42.352L-16.33 41.793L-18.809 44.981L-21.272 47.768L-24.084 46.414L-23.44 42.751L-22.493 38.825L-23.872 37.993L-25.221 37.111L-28.347 39.667L-31.368 41.837L-33.808 39.891L-32.365 36.463L-30.569 32.846L-31.728 31.728L-32.846 30.569L-36.463 32.365L-39.891 33.808L-41.837 31.368L-39.667 28.347L-37.111 25.221L-37.993 23.872L-38.825 22.493L-42.751 23.44L-46.414 24.084L-47.768 21.272L-44.981 18.809L-41.793 16.33L-42.352 14.82L-42.857 13.29L-46.895 13.339L-50.609 13.152L-51.303 10.109L-48.038 8.329L-44.379 6.621L-44.588 5.024L-44.739 3.42L-48.687 2.57L-52.267 1.56L-52.267 -1.56L-48.687 -2.57L-44.739 -3.42L-44.588 -5.024L-44.379 -6.621L-48.038 -8.329L-51.303 -10.109L-50.609 -13.152L-46.895 -13.339L-42.857 -13.29L-42.352 -14.82L-41.793 -16.33L-44.981 -18.809L-47.768 -21.272L-46.414 -24.084L-42.751 -23.44L-38.825 -22.493L-37.993 -23.872L-37.111 -25.221L-39.667 -28.347L-41.837 -31.368L-39.891 -33.808L-36.463 -32.365L-32.846 -30.569L-31.728 -31.728L-30.569 -32.846L-32.365 -36.463L-33.808 -39.891L-31.368 -41.837L-28.347 -39.667L-25.221 -37.111L-23.872 -37.993L-22.493 -38.825L-23.44 -42.751L-24.084 -46.414L-21.272 -47.768L-18.809 -44.981L-16.33 -41.793L-14.82 -42.352L-13.29 -42.857L-13.339 -46.895L-13.152 -50.609L-10.109 -51.303L-8.329 -48.038L-6.621 -44.379L-5.024 -44.588L-3.42 -44.739L-2.57 -48.687L-1.56 -52.267L1.56 -52.267L2.57 -48.687L3.42 -44.739L5.024 -44.588L6.621 -44.379L8.329 -48.038L10.109 -51.303L13.152 -50.609L13.339 -46.895L13.29 -42.857L14.82 -42.352L16.33 -41.793L18.809 -44.981L21.272 -47.768L24.084 -46.414L23.44 -42.751L22.493 -38.825L23.872 -37.993L25.221 -37.111L28.347 -39.667L31.368 -41.837L33.808 -39.891L32.365 -36.463L30.569 -32.846L31.728 -31.728L32.846 -30.569L36.463 -32.365L39.891 -33.808L41.837 -31.368L39.667 -28.347L37.111 -25.221L37.993 -23.872L38.825 -22.493L42.751 -23.44L46.414 -24.084L47.768 -21.272L44.981 -18.809L41.793 -16.33L42.352 -14.82L42.857 -13.29L46.895 -13.339L50.609 -13.152L51.303 -10.109L48.038 -8.329L44.379 -6.621ZM39.473 4.149A39.69 39.69 0 0 1 24.436 31.276Q23.169 30.747 23.175 26.659L13.768 12.839Q12.381 11.148 13.305 10.026A16.66 16.66 0 0 0 15.655 5.698Q16.165 4.03 18.74 3.983L35.634 2.492Q38.843 2.036 39.473 4.149ZM16.143 36.259A39.69 39.69 0 0 1 -14.868 36.8Q-15.043 35.439 -11.5 33.4L-4.235 18.343Q-3.464 16.296 -2.03 16.536A16.66 16.66 0 0 0 2.893 16.407Q4.592 16.015 5.92 18.221L15.659 32.106Q17.659 34.657 16.143 36.259ZM-23.329 32.11A39.69 39.69 0 0 1 -39.304 5.524Q-38.212 4.692 -34.675 6.74L-18.003 5.504Q-15.845 5.148 -15.336 6.51A16.66 16.66 0 0 0 -12.762 10.709Q-11.573 11.984 -12.82 14.238L-19.975 29.614Q-21.184 32.621 -23.329 32.11ZM-39.473 -4.149A39.69 39.69 0 0 1 -24.436 -31.276Q-23.169 -30.747 -23.175 -26.659L-13.768 -12.839Q-12.381 -11.148 -13.305 -10.026A16.66 16.66 0 0 0 -15.655 -5.698Q-16.165 -4.03 -18.74 -3.983L-35.634 -2.492Q-38.843 -2.036 -39.473 -4.149ZM-16.143 -36.259A39.69 39.69 0 0 1 14.868 -36.8Q15.043 -35.439 11.5 -33.4L4.235 -18.343Q3.464 -16.296 2.03 -16.536A16.66 16.66 0 0 0 -2.893 -16.407Q-4.592 -16.015 -5.92 -18.221L-15.659 -32.106Q-17.659 -34.657 -16.143 -36.259ZM23.329 -32.11A39.69 39.69 0 0 1 39.304 -5.524Q38.212 -4.692 34.675 -6.74L18.003 -5.504Q15.845 -5.148 15.336 -6.51A16.66 16.66 0 0 0 12.762 -10.709Q11.573 -11.984 12.82 -14.238L19.975 -29.614Q21.184 -32.621 23.329 -32.11Z"/>
+              <path id="pinon-12" d="M8.38 -2.246L8.539 -1.536L10.593 -1.31L12.462 -0.869L12.462 0.869L10.593 1.31L8.539 1.536L8.38 2.246L8.163 2.939L9.829 4.162L11.227 5.478L10.358 6.984L8.519 6.431L6.627 5.6L6.135 6.135L5.6 6.627L6.431 8.519L6.984 10.358L5.478 11.227L4.162 9.829L2.939 8.163L2.246 8.38L1.536 8.539L1.31 10.593L0.869 12.462L-0.869 12.462L-1.31 10.593L-1.536 8.539L-2.246 8.38L-2.939 8.163L-4.162 9.829L-5.478 11.227L-6.984 10.358L-6.431 8.519L-5.6 6.627L-6.135 6.135L-6.627 5.6L-8.519 6.431L-10.358 6.984L-11.227 5.478L-9.829 4.162L-8.163 2.939L-8.38 2.246L-8.539 1.536L-10.593 1.31L-12.462 0.869L-12.462 -0.869L-10.593 -1.31L-8.539 -1.536L-8.38 -2.246L-8.163 -2.939L-9.829 -4.162L-11.227 -5.478L-10.358 -6.984L-8.519 -6.431L-6.627 -5.6L-6.135 -6.135L-5.6 -6.627L-6.431 -8.519L-6.984 -10.358L-5.478 -11.227L-4.162 -9.829L-2.939 -8.163L-2.246 -8.38L-1.536 -8.539L-1.31 -10.593L-0.869 -12.462L0.869 -12.462L1.31 -10.593L1.536 -8.539L2.246 -8.38L2.939 -8.163L4.162 -9.829L5.478 -11.227L6.984 -10.358L6.431 -8.519L5.6 -6.627L6.135 -6.135L6.627 -5.6L8.519 -6.431L10.358 -6.984L11.227 -5.478L9.829 -4.162L8.163 -2.939Z"/>
+              <path id="pinon-14" d="M10.213 -2.331L10.354 -1.592L12.405 -1.313L14.267 -0.853L14.267 0.853L12.405 1.313L10.354 1.592L10.213 2.331L10.02 3.058L11.746 4.199L13.224 5.422L12.484 6.958L10.606 6.565L8.638 5.927L8.19 6.532L7.701 7.102L8.761 8.88L9.562 10.622L8.228 11.686L6.708 10.517L5.211 9.088L4.545 9.439L3.856 9.74L4.041 11.801L4.006 13.719L2.343 14.099L1.48 12.386L0.752 10.449L0 10.476L-0.752 10.449L-1.48 12.386L-2.343 14.099L-4.006 13.719L-4.041 11.801L-3.856 9.74L-4.545 9.439L-5.211 9.088L-6.708 10.517L-8.228 11.686L-9.562 10.622L-8.761 8.88L-7.701 7.102L-8.19 6.532L-8.638 5.927L-10.606 6.565L-12.484 6.958L-13.224 5.422L-11.746 4.199L-10.02 3.058L-10.213 2.331L-10.354 1.592L-12.405 1.313L-14.267 0.853L-14.267 -0.853L-12.405 -1.313L-10.354 -1.592L-10.213 -2.331L-10.02 -3.058L-11.746 -4.199L-13.224 -5.422L-12.484 -6.958L-10.606 -6.565L-8.638 -5.927L-8.19 -6.532L-7.701 -7.102L-8.761 -8.88L-9.562 -10.622L-8.228 -11.686L-6.708 -10.517L-5.211 -9.088L-4.545 -9.439L-3.856 -9.74L-4.041 -11.801L-4.006 -13.719L-2.343 -14.099L-1.48 -12.386L-0.752 -10.449L0 -10.476L0.752 -10.449L1.48 -12.386L2.343 -14.099L4.006 -13.719L4.041 -11.801L3.856 -9.74L4.545 -9.439L5.211 -9.088L6.708 -10.517L8.228 -11.686L9.562 -10.622L8.761 -8.88L7.701 -7.102L8.19 -6.532L8.638 -5.927L10.606 -6.565L12.484 -6.958L13.224 -5.422L11.746 -4.199L10.02 -3.058Z"/>
+              <path id="cremallera" d="M0 2L0.792 2 2.036 -1.6 3.393 -1.6 4.637 2 5.655 2L6.447 2 7.691 -1.6 9.048 -1.6 10.292 2 11.31 2L12.101 2 13.345 -1.6 14.703 -1.6 15.947 2 16.965 2L17.756 2 19 -1.6 20.358 -1.6 21.602 2 22.619 2L23.411 2 24.655 -1.6 26.012 -1.6 27.256 2 28.274 2L29.066 2 30.31 -1.6 31.667 -1.6 32.911 2 33.929 2L34.721 2 35.965 -1.6 37.322 -1.6 38.566 2 39.584 2L40.376 2 41.62 -1.6 42.977 -1.6 44.221 2 45.239 2L46.031 2 47.275 -1.6 48.632 -1.6 49.876 2 50.894 2L51.685 2 52.93 -1.6 54.287 -1.6 55.531 2 56.549 2L57.34 2 58.584 -1.6 59.942 -1.6 61.186 2 62.204 2L62.995 2 64.239 -1.6 65.596 -1.6 66.841 2 67.858 2L68.65 2 69.894 -1.6 71.251 -1.6 72.495 2 73.513 2L74.305 2 75.549 -1.6 76.906 -1.6 78.15 2 79.168 2L79.96 2 81.204 -1.6 82.561 -1.6 83.805 2 84.823 2L85.615 2 86.859 -1.6 88.216 -1.6 89.46 2 90.478 2L91.27 2 92.514 -1.6 93.871 -1.6 95.115 2 96.133 2L96.924 2 98.168 -1.6 99.526 -1.6 100.77 2 101.788 2L102.579 2 103.823 -1.6 105.181 -1.6 106.425 2 107.442 2L108.234 2 109.478 -1.6 110.835 -1.6 112.079 2 113.097 2V7.3H0Z"/>
+            </defs>
+            <g fill="none" stroke="#c1d7d9">
+              <circle cx="300" cy="216" r="177" stroke-opacity=".13" stroke-width=".8"/>
+              <path d="M116 216a184 184 0 0 1 241-175m120 124a184 184 0 0 1-40 172" stroke-opacity=".35" stroke-width="1"/>
+              <circle cx="300" cy="216" r="184" stroke-opacity=".25" stroke-width="3" stroke-dasharray=".7 11.34"/>
+            </g>
+            <path d="M183.078 233.293L279 276 387.184 247.012" fill="none" stroke="#142f38" stroke-linecap="round" stroke-width="17"/>
+            <path d="M183.078 233.293L279 276 387.184 247.012" fill="none" stroke="#64818a" stroke-opacity=".65" stroke-width="1.5"/>
+            <g transform="translate(279 276)">
+              <g data-wheel="central" data-teeth="36" data-pinion-teeth="12" data-initial="-12" transform="rotate(228)">
+                <use href="#recorte-central" y="2.2" fill="#101f25" stroke="#182a30" stroke-width="1.4"/>
+                <use href="#recorte-central" fill="url(#maquina-laton)" stroke="#e0ceae" stroke-opacity=".64" stroke-width=".65" stroke-linejoin="round"/>
+                <circle r="55.44" fill="none" stroke="#243a3e" stroke-opacity=".75" stroke-width=".8"/>
+                <circle r="52.92" fill="none" stroke="#f3ddaa" stroke-opacity=".67" stroke-width=".6"/>
+                <circle r="13.23" fill="none" stroke="#213238" stroke-width="1.1"/>
+                <circle cx="44.1" r="2.2" fill="#e8cd91" stroke="#132c34" stroke-width="1.2"/>
+                <use href="#pinon-12" fill="url(#maquina-eje)" stroke="#f2e1b6" stroke-width=".5"/>
+              </g>
+              <circle r="6.4" fill="url(#maquina-laton)" stroke="#2d3739" stroke-width="1"/>
+              <circle r="3" fill="url(#maquina-rubi)"/>
+            </g>
+            <g transform="translate(183.078 233.293)">
+              <g data-wheel="izquierda" data-teeth="24" data-pinion-teeth="12" data-initial="340.5" transform="rotate(-19.5)">
+                <use href="#recorte-izquierda" y="2.2" fill="#101f25" stroke="#182a30" stroke-width="1.4"/>
+                <use href="#recorte-izquierda" fill="url(#maquina-acero)" stroke="#e0ceae" stroke-opacity=".64" stroke-width=".65" stroke-linejoin="round"/>
+                <circle r="36.96" fill="none" stroke="#243a3e" stroke-opacity=".75" stroke-width=".8"/>
+                <circle r="35.28" fill="none" stroke="#f3ddaa" stroke-opacity=".67" stroke-width=".6"/>
+                <circle r="8.82" fill="none" stroke="#213238" stroke-width="1.1"/>
+                <circle cx="29.4" r="2.2" fill="#e8cd91" stroke="#132c34" stroke-width="1.2"/>
+                <use href="#pinon-12" fill="url(#maquina-eje)" stroke="#f2e1b6" stroke-width=".5"/>
+              </g>
+              <circle r="6.4" fill="url(#maquina-laton)" stroke="#2d3739" stroke-width="1"/>
+              <circle r="3" fill="url(#maquina-rubi)"/>
+            </g>
+            <g transform="translate(387.184 247.012)">
+              <g data-wheel="derecha" data-teeth="28" data-pinion-teeth="14" data-initial="154.714" transform="rotate(-153.857)">
+                <use href="#recorte-derecha" y="2.2" fill="#101f25" stroke="#182a30" stroke-width="1.4"/>
+                <use href="#recorte-derecha" fill="url(#maquina-acero)" stroke="#e0ceae" stroke-opacity=".64" stroke-width=".65" stroke-linejoin="round"/>
+                <circle r="43.12" fill="none" stroke="#243a3e" stroke-opacity=".75" stroke-width=".8"/>
+                <circle r="41.16" fill="none" stroke="#f3ddaa" stroke-opacity=".67" stroke-width=".6"/>
+                <circle r="10.29" fill="none" stroke="#213238" stroke-width="1.1"/>
+                <circle cx="34.3" r="2.2" fill="#e8cd91" stroke="#132c34" stroke-width="1.2"/>
+                <use href="#pinon-14" fill="url(#maquina-eje)" stroke="#f2e1b6" stroke-width=".5"/>
+              </g>
+              <circle r="6.4" fill="url(#maquina-laton)" stroke="#2d3739" stroke-width="1"/>
+              <circle r="3" fill="url(#maquina-rubi)"/>
+            </g>
+            <g data-module="izquierdo" transform="translate(0 0)">
+              <g opacity=".95">
+                <path d="M242 249.393L232 100" fill="none" stroke="#172d33" stroke-width="6.4" stroke-linecap="round"/>
+                <path d="M242 249.393L232 100" fill="none" stroke="url(#maquina-eje)" stroke-width="3.5" stroke-linecap="round"/>
+                <g transform="translate(162 244.093)">
+                  <use href="#cremallera" fill="url(#maquina-acero)" stroke="#abbfc2" stroke-width=".65" stroke-linejoin="round"/>
+                  <path d="M2 5H111.097" fill="none" stroke="#1f353a" stroke-width=".75"/>
+                </g>
+                <use href="#remache-maquina" x="242" y="249.393"/><use href="#remache-maquina" x="232" y="100"/>
+              </g>
+              
+              <image href="assets/balanza/izquierdo.webp" x="100" y="86" width="198" height="179"/>
+            </g>
+            <g data-module="derecho" transform="translate(0 0)">
+              <g opacity=".95">
+                <path d="M325 229.112L366 92" fill="none" stroke="#172d33" stroke-width="6.4" stroke-linecap="round"/>
+                <path d="M325 229.112L366 92" fill="none" stroke="url(#maquina-eje)" stroke-width="3.5" stroke-linecap="round"/>
+                <g transform="translate(299 234.412) scale(1 -1)">
+                  <use href="#cremallera" fill="url(#maquina-acero)" stroke="#abbfc2" stroke-width=".65" stroke-linejoin="round"/>
+                  <path d="M2 5H111.097" fill="none" stroke="#1f353a" stroke-width=".75"/>
+                </g>
+                <use href="#remache-maquina" x="325" y="229.112"/><use href="#remache-maquina" x="366" y="92"/>
+              </g>
+              
+              <image href="assets/balanza/derecho.webp" x="302" y="79" width="198" height="173"/>
+            </g>
+            <g data-module="columna" transform="translate(0 0)">
+              <g opacity=".95">
+                <path d="M263 307L297 304" fill="none" stroke="#172d33" stroke-width="6.4" stroke-linecap="round"/>
+                <path d="M263 307L297 304" fill="none" stroke="url(#maquina-eje)" stroke-width="3.5" stroke-linecap="round"/>
+                <g transform="translate(268.2 218) rotate(90)">
+                  <use href="#cremallera" fill="url(#maquina-acero)" stroke="#abbfc2" stroke-width=".65" stroke-linejoin="round"/>
+                  <path d="M2 5H111.097" fill="none" stroke="#1f353a" stroke-width=".75"/>
+                </g>
+                <use href="#remache-maquina" x="263" y="307"/><use href="#remache-maquina" x="297" y="304"/>
+              </g>
+              <ellipse cx="300" cy="351" rx="98" ry="12" fill="url(#maquina-sombra)"/>
+              <image href="assets/balanza/columna.webp" x="218" y="52" width="164" height="302"/>
+            </g>
+          </svg>
+          <button class="assembly-replay" type="button" aria-controls="balanza-mecanica" hidden>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1-.1 6.1M4 4.7V9h4.4"/></svg>
+            Repetir armado
+          </button>
         </div>
       </div>
       <div class="hero-bottom"><div class="container hero-bottom-inner"><div><a href="#laboral">Derecho Laboral</a></div><div><a href="#sucesorio">Derecho Sucesorio</a></div><div><a href="#societario">Societario y Empresas</a></div></div></div>
@@ -465,149 +561,8 @@ html.hero-in-view .chat-launch{bottom:24px}
     }, {threshold:.25}).observe(hero);
   }
 
-  const canvas = document.querySelector('.scale-canvas');
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  const fallback = document.querySelector('.scale-fallback');
-  const stage = canvas.closest('.scale-stage');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const fullTurn = Math.PI * 2;
-  const faces = [];
-  const bronze = [185,149,93];
-  const gold = [230,190,118];
-  const base = [138,147,151];
-
-  function surface(rings, color, sides = 30) {
-    const circles = rings.map(([x,y,z,r]) => Array.from({length:sides}, (_,i) => {
-      const a = i * fullTurn / sides;
-      return [x + r*Math.cos(a),y,z+r*Math.sin(a)];
-    }));
-    for (let row = 1; row < circles.length; row++) {
-      for (let i = 0; i < sides; i++) {
-        const next = (i+1)%sides;
-        const points = [circles[row-1][i],circles[row][i],circles[row][next],circles[row-1][next]];
-        polygon(points,color);
-      }
-    }
-  }
-
-  function polygon(points,color) {
-    const [a,b,c] = points;
-    const u = b.map((n,i)=>n-a[i]);
-    const v = c.map((n,i)=>n-a[i]);
-    const normal = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-    const length = Math.hypot(...normal);
-    if (length > .000001) faces.push({points,color,normal:normal.map(n=>n/length)});
-  }
-
-  function profile(x,z,levels,color) {
-    surface(levels.map(([y,r])=>[x,y,z,r]),color);
-  }
-
-  function rod(a,b,r,color) {
-    const axis = b.map((n,i)=>n-a[i]);
-    const length = Math.hypot(...axis);
-    const [x,y,z] = axis.map(n=>n/length);
-    const helper = Math.abs(y)>.9 ? [1,0,0] : [0,1,0];
-    const cross = [-z*helper[1],z*helper[0],x*helper[1]-y*helper[0]];
-    const size = Math.hypot(...cross);
-    const [p,q,s] = cross.map(n=>n/size);
-    const side = [y*s-z*q,z*p-x*s,x*q-y*p];
-    const ring = center => Array.from({length:10},(_,i)=>{
-      const angle = i*fullTurn/10;
-      return center.map((n,j)=>n+r*(cross[j]/size*Math.cos(angle)+side[j]*Math.sin(angle)));
-    });
-    const start = ring(a), end = ring(b);
-    start.forEach((point,i)=>{
-      const next = (i+1)%start.length;
-      polygon([point,start[next],end[next],end[i]],color);
-    });
-  }
-
-  profile(0,0,[[-1.24,0],[-1.24,.66],[-1.19,.74],[-1.08,.74],[-1.02,.66],[-1.02,0]],base);
-  profile(0,0,[[-1.06,0],[-1.06,.65],[-1.02,.68],[-.97,.68],[-.94,.61],[-.94,0]],gold);
-  profile(0,0,[[-.95,0],[-.95,.58],[-.87,.55],[-.81,.42],[-.76,.27],[-.65,.2],[-.62,.22],[-.54,.16],[.65,.10],[.73,.18],[.84,.18],[.92,.1],[.96,0]],bronze);
-  profile(0,0,[[.85,.04],[.92,.16],[1.06,.17],[1.16,.11],[1.21,0]],gold);
-  for(const side of [-1,1]) {
-    const tip = 1.20*side;
-    const arm = [[0,.78,0],[.27*side,.88,0],[.69*side,.88,0],[1.01*side,.77,0],[tip,.80,0]];
-    for(let i=1;i<arm.length;i++) rod(arm[i-1],arm[i],.045,gold);
-    profile(tip,0,[[.74,0],[.74,.07],[.79,.095],[.86,.07],[.88,0]],gold);
-    for(let i=0;i<3;i++){
-      const a = i*fullTurn/3+.45;
-      rod([tip,.75,0],[tip+.41*Math.cos(a),-.25,.41*Math.sin(a)],.01,gold);
-    }
-    profile(tip,0,[[-.43,0],[-.41,.17],[-.35,.32],[-.28,.43],[-.23,.46],[-.21,.44],[-.24,.41],[-.31,.29],[-.36,.12],[-.37,0]],gold);
-  }
-
-  let angle = -.48, frame = 0, width = 0, height = 0;
-  function draw() {
-    const cos = Math.cos(angle), sin = Math.sin(angle);
-    const tilt = .25, upright = Math.sqrt(1-tilt*tilt);
-    const turn = ([x,y,z]) => {
-      const depth = x*sin+z*cos;
-      return [x*cos-z*sin,y*upright-depth*tilt,y*tilt+depth*upright];
-    };
-    const scale = Math.min(width/4.0,height/3.1);
-    const rendered = faces.map(face=>{
-      const points = face.points.map(turn);
-      const normal = turn(face.normal);
-      const light = Math.abs(normal[0]*-.53+normal[1]*.76+normal[2]*.38);
-      const gloss = .34 + .70*light + .55*light**12;
-      return {points, depth:points.reduce((sum,p)=>sum+p[2],0)/points.length,
-        paint:'rgb('+face.color.map(channel=>Math.min(255,Math.round(channel*gloss))).join(',')+')'};
-    }).sort((a,b)=>a.depth-b.depth);
-
-    context.clearRect(0,0,width,height);
-    for (const {points,paint} of rendered) {
-      context.beginPath();
-      points.forEach(([x,y,z],i)=>{
-        const perspective = 8/(8-z);
-        context[i?'lineTo':'moveTo'](width/2+x*scale*perspective,height*.50-y*scale*perspective);
-      });
-      context.closePath();
-      context.fillStyle = context.strokeStyle = paint;
-      context.lineWidth = .7;
-      context.fill();
-      context.stroke();
-    }
-  }
-
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    const ratio = Math.min(2,devicePixelRatio || 1);
-    width = rect.width;
-    height = rect.height;
-    canvas.width = Math.round(width*ratio);
-    canvas.height = Math.round(height*ratio);
-    context.setTransform(ratio,0,0,ratio,0,0);
-    draw();
-  }
-
-  function updateScroll() {
-    frame = 0;
-    const bounds = hero.getBoundingClientRect();
-    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-    const progress = motion.matches ? 0 : Math.max(0, Math.min(1, -bounds.top / bounds.height));
-    angle = -.48 + fullTurn * progress;
-    stage.style.setProperty('--wheel-turn', (progress * fullTurn * .85) + 'rad');
-    draw();
-  }
-
-  function queueScroll() {
-    if (!frame) frame = requestAnimationFrame(updateScroll);
-  }
-
-  canvas.hidden = false;
-  resize();
-  fallback.hidden = true;
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener('resize',resize);
-
-  window.addEventListener('scroll',queueScroll,{passive:true});
-  motion.addEventListener('change',queueScroll);
-  updateScroll();
 })();
 </script>
+<script src="assets/balanza/armado.js" defer></script>
 </body>
 </html>
