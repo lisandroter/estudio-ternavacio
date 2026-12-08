@@ -292,6 +292,20 @@ html.hero-in-view .chat-launch{bottom:24px}
 @media (max-width:530px){.hero-visual{width:100%;max-width:390px}}
 .area-card.primary{background:linear-gradient(145deg,#244a59,#142d3a 68%);border-color:#365967}
 </style>
+
+<style>
+  .informes-reg {background:#142832;color:#eef3f0;padding:clamp(58px,8vw,105px) 0;scroll-margin-top:86px}
+  .informes-reg-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,7vw,105px);align-items:center}
+  .informes-reg .eyebrow {color:#e5c384;margin-bottom:16px}
+  .informes-reg .section-title {color:#fff}
+  .informes-reg .section-title em {color:#eed29e}
+  .informes-reg .section-p{color:#dce6e7;max-width:50ch}
+  .informes-reg .info-scope {font-size:.91rem;color:#d1ddde;max-width:49ch;margin:20px 0 0}
+  .informes-reg-media{width:min(100%,330px);justify-self:center;margin:0}
+  .informes-reg-media video {display:block;width:100%;aspect-ratio:9/16;object-fit:contain;max-height:480px;background:#0d1625;border:1px solid #c9a56b66;border-radius:12px}
+  .informes-reg-media .btn {width:100%;margin-top:14px;text-align:center;justify-content:center}
+  @media(max-width:700px){.informes-reg-inner{grid-template-columns:minmax(0,1fr)}.informes-reg-media{width:min(100%,290px)}}
+</style>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido principal</a>
@@ -455,6 +469,7 @@ html.hero-in-view .chat-launch{bottom:24px}
         <ul class="reason-links" aria-describedby="motivos-ayuda">
           <li><a id="consulta-despido" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20por%20un%20despido." target="_blank" rel="noopener noreferrer">Me despidieron</a></li>
           <li><a id="consulta-accidente" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20por%20un%20accidente%20de%20trabajo." target="_blank" rel="noopener noreferrer">Tuve un accidente de trabajo</a></li>
+          <li><a href="#informes-registrales">Necesito un informe registral</a></li>
           <li><a id="consulta-empresa" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">Consulto por mi empresa</a></li>
           <li><a id="consulta-sucesion" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20para%20iniciar%20una%20sucesi%C3%B3n." target="_blank" rel="noopener noreferrer">Quiero iniciar una sucesión</a></li>
         </ul>
@@ -520,6 +535,26 @@ html.hero-in-view .chat-launch{bottom:24px}
           <h3>Alquileres en curso</h3>
           <p>Escribinos por pagos de alquiler, expensas o pedidos de mantenimiento.</p>
           <a id="consulta-administracion" class="btn outline-dark" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20consultar%20al%20%C3%A1rea%20de%20Administraci%C3%B3n%20de%20inmuebles%20por%20una%20propiedad%20administrada%20por%20el%20estudio." target="_blank" rel="noopener noreferrer">Consultar por administración</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="informes-reg" id="informes-registrales" aria-labelledby="informes-reg-title">
+      <div class="container informes-reg-inner">
+        <div>
+          <div class="eyebrow">Consultas registrales · Santa Fe</div>
+          <h2 class="section-title" id="informes-reg-title">Informes <em>registrales</em></h2>
+          <p class="section-p">¿Estás por señar una propiedad o firmar un contrato? Revisamos qué información se puede verificar en los registros que correspondan a tu consulta.</p>
+          <p class="info-scope">El informe refleja los datos del registro consultado. No acredita por sí solo la solvencia de la otra parte.</p>
+        </div>
+        <div class="informes-reg-media">
+          <video controls playsinline preload="none" poster="assets/informes/antes-de-firmar.webp" aria-label="Video Antes de firmar">
+            <source src="assets/informes/antes-de-firmar.mp4" type="video/mp4">
+            <track kind="captions" srclang="es" label="Español" src="assets/informes/antes-de-firmar.vtt">
+            <a href="assets/informes/antes-de-firmar.mp4">Ver el video Antes de firmar</a>
+          </video>
+          <a class="btn gold" href="https://wa.me/5493491697518?text=Hola%2C%20vi%20el%20video%20y%20quiero%20consultar%20por%20un%20informe%20registral." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
       </div>
     </section>
