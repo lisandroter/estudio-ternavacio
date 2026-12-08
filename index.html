@@ -306,6 +306,22 @@ html.hero-in-view .chat-launch{bottom:24px}
   .informes-reg-media .btn {width:100%;margin-top:14px;text-align:center;justify-content:center}
   @media(max-width:700px){.informes-reg-inner{grid-template-columns:minmax(0,1fr)}.informes-reg-media{width:min(100%,290px)}}
 </style>
+
+<style>
+  .consultas-breves{padding:clamp(50px,8vw,92px) 0;background:var(--cream-2);border-bottom:1px solid #d9e1df}
+  .consultas-breves .eyebrow{color:#705322}
+  .consultas-breves-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;margin-top:34px}
+  .consulta-breve{min-width:0;background:#fff;border:1px solid #dbdfdc;border-left:3px solid #b38b48;border-radius:6px;padding:clamp(22px,3vw,33px);scroll-margin-top:96px}
+  .consulta-breve h3{margin:9px 0 12px;color:var(--navy);font-size:clamp(1.35rem,2vw,1.72rem);line-height:1.22}
+  .consulta-breve p{margin:0 0 13px;color:#43525b;font-size:.97rem}
+  .consulta-breve .consulta-breve-alcance{font-size:.88rem;color:#54636a;margin-bottom:17px}
+  .consulta-breve-cta.btn{padding:10px 17px;min-height:44px}
+  .consulta-breve-video{margin-top:17px;border-top:1px solid #e6ebe9;padding-top:8px}
+  .consulta-breve-video summary{cursor:pointer;color:var(--navy);font-weight:700;padding:7px 0}
+  .consulta-breve-video video{display:block;width:min(100%,270px);height:auto;aspect-ratio:9/16;object-fit:contain;margin:10px auto 0;border-radius:8px;background:#0d1625}
+  @media(max-width:680px){.consultas-breves-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido principal</a>
@@ -470,6 +486,7 @@ html.hero-in-view .chat-launch{bottom:24px}
           <li><a id="consulta-despido" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20por%20un%20despido." target="_blank" rel="noopener noreferrer">Me despidieron</a></li>
           <li><a id="consulta-accidente" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20por%20un%20accidente%20de%20trabajo." target="_blank" rel="noopener noreferrer">Tuve un accidente de trabajo</a></li>
           <li><a href="#informes-registrales">Necesito un informe registral</a></li>
+          <li><a href="#consultas-puntuales">Ver consultas puntuales</a></li>
           <li><a id="consulta-empresa" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">Consulto por mi empresa</a></li>
           <li><a id="consulta-sucesion" href="https://wa.me/5493491697518?text=Buen%20d%C3%ADa.%20Quisiera%20coordinar%20una%20consulta%20para%20iniciar%20una%20sucesi%C3%B3n." target="_blank" rel="noopener noreferrer">Quiero iniciar una sucesión</a></li>
         </ul>
@@ -555,6 +572,74 @@ html.hero-in-view .chat-launch{bottom:24px}
             <a href="assets/informes/antes-de-firmar.mp4">Ver el video Antes de firmar</a>
           </video>
           <a class="btn gold" href="https://wa.me/5493491697518?text=Hola%2C%20vi%20el%20video%20y%20quiero%20consultar%20por%20un%20informe%20registral." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="consultas-breves" id="consultas-puntuales" aria-labelledby="consultas-puntuales-titulo">
+      <div class="container">
+        <div class="eyebrow">Servicios de alcance definido</div>
+        <h2 class="section-title" id="consultas-puntuales-titulo">Consultas <em>puntuales.</em></h2>
+        <p class="section-p">Elegí el servicio que necesitás. Antes de empezar, te confirmamos qué incluye y cuánto cuesta.</p>
+        <div class="consultas-breves-grid">
+
+          <article class="consulta-breve" id="revision-expediente" aria-labelledby="revision-expediente-titulo">
+            <div class="eyebrow">Una segunda opinión</div>
+            <h3 id="revision-expediente-titulo">Revisión de expediente</h3>
+            <p>Si tenés un expediente en marcha y querés entender en qué quedó, revisamos las actuaciones disponibles y te explicamos qué se hizo, qué falta y qué conviene revisar.</p>
+            <p class="consulta-breve-alcance">Incluye un informe breve. No asumimos la representación en el juicio.</p>
+            <a class="btn gold consulta-breve-cta" href="https://wa.me/5493491697518?text=Hola%2C%20EXPEDIENTE.%20Quisiera%20consultar%20por%20una%20revisi%C3%B3n%20de%20expediente." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp: Revisión de expediente">Consultar por WhatsApp</a>
+            <details class="consulta-breve-video">
+              <summary aria-label="Ver video: Revisión de expediente">Ver video</summary>
+              <video controls playsinline preload="none" poster="assets/servicios/revision-expediente.webp" aria-label="Video: Revisión de expediente">
+                <source src="assets/servicios/revision-expediente.mp4" type="video/mp4">
+                <a href="assets/servicios/revision-expediente.mp4">Abrir el video: Revisión de expediente</a>
+              </video>
+            </details>
+          </article>
+          <article class="consulta-breve" id="carta-documento" aria-labelledby="carta-documento-titulo">
+            <div class="eyebrow">Antes de responder</div>
+            <h3 id="carta-documento-titulo">Revisión de carta documento</h3>
+            <p>Revisamos qué te reclaman, si hay algún plazo que requiera atención y qué opciones tenés.</p>
+            <p class="consulta-breve-alcance">La redacción de una respuesta se presupuesta aparte.</p>
+            <a class="btn gold consulta-breve-cta" href="https://wa.me/5493491697518?text=Hola%2C%20CARTA.%20Quisiera%20consultar%20por%20una%20revisi%C3%B3n%20de%20carta%20documento." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp: Revisión de carta documento">Consultar por WhatsApp</a>
+            <details class="consulta-breve-video">
+              <summary aria-label="Ver video: Revisión de carta documento">Ver video</summary>
+              <video controls playsinline preload="none" poster="assets/servicios/carta-documento.webp" aria-label="Video: Revisión de carta documento">
+                <source src="assets/servicios/carta-documento.mp4" type="video/mp4">
+                <a href="assets/servicios/carta-documento.mp4">Abrir el video: Revisión de carta documento</a>
+              </video>
+            </details>
+          </article>
+          <article class="consulta-breve" id="revision-contrato" aria-labelledby="revision-contrato-titulo">
+            <div class="eyebrow">Antes de firmar</div>
+            <h3 id="revision-contrato-titulo">Revisión de contratos breves</h3>
+            <p>Revisamos pagos, plazos y penalidades. Te señalamos por escrito qué conviene aclarar y qué cambiaríamos antes de firmar.</p>
+            <p class="consulta-breve-alcance">No incluye negociar con la otra parte.</p>
+            <a class="btn gold consulta-breve-cta" href="https://wa.me/5493491697518?text=Hola%2C%20CONTRATO.%20Quisiera%20consultar%20por%20una%20revisi%C3%B3n%20de%20contrato." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp: Revisión de contratos breves">Consultar por WhatsApp</a>
+            <details class="consulta-breve-video">
+              <summary aria-label="Ver video: Revisión de contratos breves">Ver video</summary>
+              <video controls playsinline preload="none" poster="assets/servicios/revision-contrato.webp" aria-label="Video: Revisión de contratos breves">
+                <source src="assets/servicios/revision-contrato.mp4" type="video/mp4">
+                <a href="assets/servicios/revision-contrato.mp4">Abrir el video: Revisión de contratos breves</a>
+              </video>
+            </details>
+          </article>
+          <article class="consulta-breve" id="fal-empresas" aria-labelledby="fal-empresas-titulo">
+            <div class="eyebrow">Para empresas</div>
+            <h3 id="fal-empresas-titulo">Fondo de Asistencia Laboral</h3>
+            <p>Revisamos si tu empresa está alcanzada por el FAL, qué obligaciones le corresponden y qué conviene preparar con tu contador.</p>
+            <p class="consulta-breve-alcance">Una revisión puntual de alcance y próximos pasos.</p>
+            <a class="btn gold consulta-breve-cta" href="https://wa.me/5493491697518?text=Hola%2C%20FAL.%20Quisiera%20consultar%20si%20mi%20empresa%20debe%20aportar%20al%20Fondo%20de%20Asistencia%20Laboral." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp: Fondo de Asistencia Laboral">Consultar por WhatsApp</a>
+            <details class="consulta-breve-video">
+              <summary aria-label="Ver video: Fondo de Asistencia Laboral">Ver video</summary>
+              <video controls playsinline preload="none" poster="assets/servicios/fal-empresas.webp" aria-label="Video: Fondo de Asistencia Laboral">
+                <source src="assets/servicios/fal-empresas.mp4" type="video/mp4">
+                <a href="assets/servicios/fal-empresas.mp4">Abrir el video: Fondo de Asistencia Laboral</a>
+              </video>
+            </details>
+          </article>
         </div>
       </div>
     </section>
